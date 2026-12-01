@@ -7,32 +7,61 @@
 <title>CampusEvents | College Event Management</title>
 
 <style>
+:root {
+    --bg: #f6f7fc;
+    --card: #ffffff;
+    --text: #20243a;
+    --muted: #73778a;
+    --primary: #6546a5;
+    --header: #171b3b;
+    --border: #e4e5ed;
+    --soft: #eeeafb;
+}
+
+body.dark {
+    --bg: #141624;
+    --card: #202438;
+    --text: #f1f1fa;
+    --muted: #b5b8ca;
+    --primary: #b49ae9;
+    --header: #101323;
+    --border: #363a50;
+    --soft: #302b48;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
 body {
-    background: #f7f8fc;
-    color: #20243a;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
 }
 
 header {
-    background: #171b3b;
+    background: var(--header);
     color: white;
-    padding: 18px 8%;
+    padding: 17px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 50;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: bold;
 }
 
@@ -40,10 +69,16 @@ header {
     color: #ffbd59;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 22px;
     font-size: 14px;
 }
 
@@ -51,34 +86,41 @@ nav a:hover {
     color: #ffbd59;
 }
 
-.hero {
-    min-height: 420px;
-    background: linear-gradient(120deg, #252b60, #6946a5);
+.theme-btn {
+    background: #33395e;
     color: white;
-    padding: 100px 8%;
+    border: 1px solid #697096;
+    padding: 9px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(120deg, #252b60, #754bb0);
+    color: white;
     text-align: center;
+    padding: 85px 7%;
 }
 
 .hero h1 {
-    font-size: 45px;
+    font-size: 43px;
     margin-bottom: 18px;
 }
 
 .hero p {
-    font-size: 17px;
-    margin-bottom: 28px;
     line-height: 1.7;
+    margin-bottom: 25px;
 }
 
 .btn {
     display: inline-block;
     background: #ffbd59;
     color: #20243a;
-    padding: 13px 25px;
+    border: none;
+    padding: 12px 20px;
     border-radius: 7px;
     text-decoration: none;
     font-weight: bold;
-    border: none;
     cursor: pointer;
 }
 
@@ -87,78 +129,47 @@ nav a:hover {
 }
 
 section {
-    padding: 65px 8%;
+    padding: 55px 7%;
+    scroll-margin-top: 80px;
 }
 
 .section-title {
     text-align: center;
-    font-size: 30px;
+    font-size: 29px;
     margin-bottom: 12px;
 }
 
 .subtitle {
     text-align: center;
-    color: #777;
+    color: var(--muted);
     margin-bottom: 30px;
-}
-
-.filters {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.filters button {
-    padding: 10px 18px;
-    border: 1px solid #6946a5;
-    color: #6946a5;
-    background: white;
-    border-radius: 20px;
-    cursor: pointer;
-}
-
-.filters button:hover,
-.filters button.active {
-    background: #6946a5;
-    color: white;
-}
-
-.search-box {
-    display: block;
-    width: 100%;
-    max-width: 450px;
-    margin: 0 auto 30px;
-    padding: 13px;
-    border: 1px solid #ccc;
-    border-radius: 7px;
 }
 
 .event-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
 }
 
 .event-card {
-    background: white;
+    background: var(--card);
+    border: 1px solid var(--border);
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-    transition: transform 0.3s;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+    transition: transform .2s;
 }
 
 .event-card:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
 }
 
 .event-image {
-    height: 150px;
+    height: 145px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 65px;
+    font-size: 60px;
 }
 
 .tech { background: #dce7ff; }
@@ -166,63 +177,188 @@ section {
 .sports { background: #d9f5e5; }
 
 .event-info {
-    padding: 20px;
+    padding: 19px;
 }
 
 .tag {
-    color: #6946a5;
+    color: var(--primary);
     font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
 }
 
 .event-info h3 {
-    margin: 12px 0;
+    margin: 10px 0;
 }
 
 .event-info p {
-    color: #666;
     font-size: 14px;
+    color: var(--muted);
     margin: 8px 0;
     line-height: 1.5;
 }
 
-.event-info button {
+.event-info .btn {
     margin-top: 12px;
-    width: 100%;
 }
 
-.no-events {
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.filters button {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--primary);
+    padding: 9px 17px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.filters button.active,
+.filters button:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 25px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--card);
+    color: var(--text);
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+
+.stat-card .emoji {
+    font-size: 27px;
+}
+
+.stat-card h3 {
+    font-size: 30px;
+    margin: 12px 0 5px;
+    color: var(--primary);
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.dashboard-note {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 13px;
     text-align: center;
-    grid-column: 1 / -1;
-    color: #777;
-    padding: 25px;
+}
+
+.calendar-box {
+    max-width: 850px;
+    margin: auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.calendar-header button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 7px;
+}
+
+.calendar-grid div {
+    min-height: 65px;
+    padding: 9px 4px;
+    border-radius: 7px;
+    background: var(--bg);
+    text-align: center;
+    font-size: 14px;
+}
+
+.calendar-grid .day-name {
+    min-height: auto;
+    background: var(--soft);
+    font-weight: bold;
+    padding: 12px 3px;
+}
+
+.calendar-grid .has-event {
+    background: var(--soft);
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.calendar-grid .has-event small {
+    display: block;
+    font-size: 10px;
+    color: var(--primary);
+    margin-top: 5px;
 }
 
 .about {
-    background: #eef0fb;
+    background: var(--soft);
     text-align: center;
 }
 
 .about p {
     max-width: 750px;
     margin: auto;
+    color: var(--muted);
     line-height: 1.8;
-    color: #555;
 }
 
 .registration {
-    background: white;
-    max-width: 650px;
+    max-width: 600px;
     margin: auto;
-    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 27px;
     border-radius: 12px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
 }
 
 .registration label {
     display: block;
-    margin: 15px 0 7px;
+    margin: 14px 0 7px;
     font-weight: bold;
 }
 
@@ -230,7 +366,9 @@ section {
 .registration select {
     width: 100%;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
     border-radius: 6px;
 }
 
@@ -242,37 +380,86 @@ section {
 #message {
     margin-top: 15px;
     text-align: center;
-    color: green;
+    color: #20a36a;
     font-weight: bold;
 }
 
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.7);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+}
+
+.modal-content {
+    background: var(--card);
+    color: var(--text);
+    padding: 28px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 13px;
+    position: relative;
+}
+
+.modal-content h2 {
+    margin: 15px 0;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 10px 0;
+}
+
+.close-btn {
+    position: absolute;
+    right: 17px;
+    top: 12px;
+    font-size: 27px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
 footer {
-    background: #171b3b;
+    background: var(--header);
     color: white;
     text-align: center;
     padding: 25px;
+    line-height: 1.8;
 }
 
-@media(max-width: 600px) {
+@media(max-width: 650px) {
     header {
         justify-content: center;
     }
 
     nav {
-        text-align: center;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 8px;
+        justify-content: center;
+        gap: 12px;
     }
 
     .hero h1 {
-        font-size: 32px;
+        font-size: 31px;
     }
 
-    .hero {
-        padding: 75px 6%;
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-grid div {
+        min-height: 49px;
+        padding: 6px 1px;
+        font-size: 12px;
+    }
+
+    .calendar-grid .has-event small {
+        font-size: 8px;
     }
 }
 </style>
@@ -282,11 +469,15 @@ footer {
 
 <header>
     <div class="logo">Campus<span>Events</span></div>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#events">Events</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#calendar">Calendar</a>
         <a href="#about">About</a>
         <a href="#register">Register</a>
+        <button class="theme-btn" id="themeButton" onclick="toggleTheme()">🌙 Dark Mode</button>
     </nav>
 </header>
 
@@ -299,23 +490,24 @@ footer {
     <a href="#events" class="btn">Explore Events</a>
 </div>
 
+<!-- EVENTS SECTION -->
 <section id="events">
     <h2 class="section-title">Upcoming Events</h2>
     <p class="subtitle">Find your passion. Join the excitement!</p>
 
     <input
-        type="text"
         class="search-box"
         id="searchInput"
+        type="text"
         placeholder="Search for an event..."
         oninput="filterEvents()"
     >
 
     <div class="filters">
-        <button class="active" onclick="setCategory('all', this)">All</button>
-        <button onclick="setCategory('technical', this)">Technical</button>
-        <button onclick="setCategory('cultural', this)">Cultural</button>
-        <button onclick="setCategory('sports', this)">Sports</button>
+        <button class="active" onclick="setCategory('all',this)">All</button>
+        <button onclick="setCategory('technical',this)">Technical</button>
+        <button onclick="setCategory('cultural',this)">Cultural</button>
+        <button onclick="setCategory('sports',this)">Sports</button>
     </div>
 
     <div class="event-container" id="eventContainer">
@@ -327,8 +519,9 @@ footer {
                 <h3>Tech Innovate 2026</h3>
                 <p>📅 15 December 2026</p>
                 <p>📍 Seminar Hall</p>
-                <p>Showcase your innovative ideas and technical skills.</p>
-                <button class="btn" onclick="selectEvent('Tech Innovate 2026')">Register Now</button>
+                <p>Showcase innovative ideas and technical skills.</p>
+                <button class="btn" onclick="showDetails(0)">View Details</button>
+                <button class="btn" onclick="selectEvent(0)">Register</button>
             </div>
         </div>
 
@@ -340,7 +533,8 @@ footer {
                 <p>📅 20 December 2026</p>
                 <p>📍 College Auditorium</p>
                 <p>Celebrate music, dance, art and creativity.</p>
-                <button class="btn" onclick="selectEvent('Campus Fiesta')">Register Now</button>
+                <button class="btn" onclick="showDetails(1)">View Details</button>
+                <button class="btn" onclick="selectEvent(1)">Register</button>
             </div>
         </div>
 
@@ -352,7 +546,8 @@ footer {
                 <p>📅 23 December 2026</p>
                 <p>📍 College Ground</p>
                 <p>Participate in exciting indoor and outdoor games.</p>
-                <button class="btn" onclick="selectEvent('Sports Carnival')">Register Now</button>
+                <button class="btn" onclick="showDetails(2)">View Details</button>
+                <button class="btn" onclick="selectEvent(2)">Register</button>
             </div>
         </div>
 
@@ -364,13 +559,69 @@ footer {
                 <p>📅 28 December 2026</p>
                 <p>📍 Computer Lab</p>
                 <p>Explore artificial intelligence and emerging technologies.</p>
-                <button class="btn" onclick="selectEvent('AI & Innovation Workshop')">Register Now</button>
+                <button class="btn" onclick="showDetails(3)">View Details</button>
+                <button class="btn" onclick="selectEvent(3)">Register</button>
             </div>
         </div>
 
     </div>
 </section>
 
+<!-- ADMIN DASHBOARD -->
+<section id="dashboard">
+    <h2 class="section-title">Admin Dashboard</h2>
+    <p class="subtitle">Overview of CampusEvents activities</p>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="emoji">📅</div>
+            <h3 id="totalEvents">4</h3>
+            <p>Total Events</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="emoji">📝</div>
+            <h3 id="totalRegistrations">0</h3>
+            <p>Total Registrations</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="emoji">⏳</div>
+            <h3 id="upcomingEvents">4</h3>
+            <p>Upcoming Events</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="emoji">🏁</div>
+            <h3 id="completedEvents">0</h3>
+            <p>Completed Events</p>
+        </div>
+    </div>
+
+    <p class="dashboard-note">
+        Demo dashboard: registration counts are stored only in this browser.
+        This page is not protected by admin login.
+    </p>
+</section>
+
+<!-- EVENT CALENDAR -->
+<section id="calendar">
+    <h2 class="section-title">Event Calendar</h2>
+    <p class="subtitle">Explore the dates of upcoming college events</p>
+
+    <div class="calendar-box">
+        <div class="calendar-header">
+            <button onclick="changeMonth(-1)">❮ Previous</button>
+            <h3 id="monthYear"></h3>
+            <button onclick="changeMonth(1)">Next ❯</button>
+        </div>
+
+        <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+    <p class="dashboard-note">Click a highlighted event date to view its details.</p>
+</section>
+
+<!-- ABOUT -->
 <section class="about" id="about">
     <h2 class="section-title">About CampusEvents</h2>
     <p>
@@ -381,42 +632,162 @@ footer {
     </p>
 </section>
 
+<!-- REGISTRATION -->
 <section id="register">
     <h2 class="section-title">Event Registration</h2>
-    <p class="subtitle">Fill in your details to express your interest.</p>
+    <p class="subtitle">Fill in your details to register for an event.</p>
 
     <form class="registration" id="registrationForm">
 
         <label for="studentName">Student Name</label>
-        <input type="text" id="studentName" placeholder="Enter your name" required>
+        <input id="studentName" type="text" placeholder="Enter your name" required>
 
         <label for="email">Email Address</label>
-        <input type="email" id="email" placeholder="Enter your email" required>
+        <input id="email" type="email" placeholder="Enter your email" required>
 
         <label for="department">Department</label>
-        <input type="text" id="department" placeholder="Enter your department" required>
+        <input id="department" type="text" placeholder="Enter your department" required>
 
         <label for="selectedEvent">Select Event</label>
         <select id="selectedEvent" required>
             <option value="">Choose an event</option>
-            <option>Tech Innovate 2026</option>
-            <option>Campus Fiesta</option>
-            <option>Sports Carnival</option>
-            <option>AI & Innovation Workshop</option>
+            <option value="0">Tech Innovate 2026</option>
+            <option value="1">Campus Fiesta</option>
+            <option value="2">Sports Carnival</option>
+            <option value="3">AI & Innovation Workshop</option>
         </select>
 
         <button type="submit" class="btn">Submit Registration</button>
-
         <p id="message"></p>
     </form>
 </section>
 
+<!-- EVENT DETAILS POPUP -->
+<div class="modal" id="eventModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <span class="tag" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p id="modalDate"></p>
+        <p id="modalTime"></p>
+        <p id="modalVenue"></p>
+        <p id="modalDescription"></p>
+        <button class="btn" id="modalRegister">Register for Event</button>
+    </div>
+</div>
+
 <footer>
     <p>© 2026 CampusEvents | College Event Management Website</p>
-    <p>Designed for students, powered by innovation. to Designed for students, powered by innovation!.</p>
+    <p>Designed for students, powered by innovation!</p>
 </footer>
 
 <script>
+
+// EVENT DATA
+const events = [
+    {
+        title: "Tech Innovate 2026",
+        category: "Technical",
+        date: "2026-12-15",
+        time: "10:00 AM",
+        venue: "Seminar Hall",
+        description: "A technical symposium featuring project demonstrations, coding challenges, idea presentations and technology activities."
+    },
+    {
+        title: "Campus Fiesta",
+        category: "Cultural",
+        date: "2026-12-20",
+        time: "9:30 AM",
+        venue: "College Auditorium",
+        description: "A celebration of student talent with music, dance, drama, art and exciting cultural performances."
+    },
+    {
+        title: "Sports Carnival",
+        category: "Sports",
+        date: "2026-12-23",
+        time: "8:00 AM",
+        venue: "College Ground",
+        description: "A fun-filled sports event featuring team games, individual competitions and exciting challenges."
+    },
+    {
+        title: "AI & Innovation Workshop",
+        category: "Technical",
+        date: "2026-12-28",
+        time: "11:00 AM",
+        venue: "Computer Lab",
+        description: "An interactive workshop introducing students to artificial intelligence, machine learning and emerging technologies."
+    }
+];
+
+const STORAGE_KEY = "campusEventsRegistrations";
+
+function getRegistrations() {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+}
+
+// DARK MODE
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+
+    const isDark = document.body.classList.contains("dark");
+
+    localStorage.setItem("campusTheme", isDark ? "dark" : "light");
+
+    document.getElementById("themeButton").textContent =
+        isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+}
+
+if (localStorage.getItem("campusTheme") === "dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeButton").textContent = "☀️ Light Mode";
+}
+
+// EVENT DETAILS
+function showDetails(index) {
+    const event = events[index];
+
+    document.getElementById("modalCategory").textContent = event.category;
+    document.getElementById("modalTitle").textContent = event.title;
+    document.getElementById("modalDate").textContent =
+        "📅 " + formatDate(event.date);
+    document.getElementById("modalTime").textContent = "🕒 " + event.time;
+    document.getElementById("modalVenue").textContent = "📍 " + event.venue;
+    document.getElementById("modalDescription").textContent = event.description;
+
+    document.getElementById("modalRegister").onclick = function() {
+        closeModal();
+        selectEvent(index);
+    };
+
+    document.getElementById("eventModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("eventModal").style.display = "none";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "eventModal") {
+        closeModal();
+    }
+}
+
+function formatDate(date) {
+    return new Date(date + "T00:00:00").toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function selectEvent(index) {
+    document.getElementById("selectedEvent").value = index;
+    document.getElementById("register").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// SEARCH AND FILTER
 let selectedCategory = "all";
 
 function setCategory(category, button) {
@@ -433,7 +804,6 @@ function setCategory(category, button) {
 function filterEvents() {
     const search = document.getElementById("searchInput").value.toLowerCase();
     const cards = document.querySelectorAll(".event-card");
-    let visibleCount = 0;
 
     cards.forEach(card => {
         const category = card.dataset.category;
@@ -444,44 +814,124 @@ function filterEvents() {
 
         const searchMatch = text.includes(search);
 
-        if (categoryMatch && searchMatch) {
-            card.style.display = "block";
-            visibleCount++;
-        } else {
-            card.style.display = "none";
-        }
+        card.style.display = categoryMatch && searchMatch ? "block" : "none";
+    });
+}
+
+// EVENT CALENDAR
+let calendarDate = new Date(2026, 11, 1);
+
+function renderCalendar() {
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    document.getElementById("monthYear").textContent =
+        calendarDate.toLocaleDateString("en-IN", {
+            month: "long",
+            year: "numeric"
+        });
+
+    const grid = document.getElementById("calendarGrid");
+    grid.innerHTML = "";
+
+    ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(day => {
+        const cell = document.createElement("div");
+        cell.className = "day-name";
+        cell.textContent = day;
+        grid.appendChild(cell);
     });
 
-    let oldMessage = document.querySelector(".no-events");
-    if (oldMessage) oldMessage.remove();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-    if (visibleCount === 0) {
-        const message = document.createElement("p");
-        message.className = "no-events";
-        message.textContent = "No matching events found.";
-        document.getElementById("eventContainer").appendChild(message);
+    for (let i = 0; i < firstDay; i++) {
+        grid.appendChild(document.createElement("div"));
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const cell = document.createElement("div");
+        cell.textContent = day;
+
+        const eventIndex = events.findIndex(event => {
+            const date = new Date(event.date + "T00:00:00");
+            return date.getFullYear() === year &&
+                date.getMonth() === month &&
+                date.getDate() === day;
+        });
+
+        if (eventIndex !== -1) {
+            cell.classList.add("has-event");
+
+            const small = document.createElement("small");
+            small.textContent = "Event";
+            cell.appendChild(small);
+
+            cell.onclick = () => showDetails(eventIndex);
+            cell.title = "Click to view " + events[eventIndex].title;
+        }
+
+        grid.appendChild(cell);
     }
 }
 
-function selectEvent(eventName) {
-    document.getElementById("selectedEvent").value = eventName;
-    document.getElementById("register").scrollIntoView({
-        behavior: "smooth"
-    });
+function changeMonth(amount) {
+    calendarDate.setMonth(calendarDate.getMonth() + amount);
+    renderCalendar();
 }
 
+renderCalendar();
+
+// ADMIN DASHBOARD
+function updateDashboard() {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const upcoming = events.filter(event =>
+        new Date(event.date + "T00:00:00") >= today
+    ).length;
+
+    const completed = events.length - upcoming;
+
+    document.getElementById("totalEvents").textContent = events.length;
+    document.getElementById("totalRegistrations").textContent =
+        getRegistrations().length;
+    document.getElementById("upcomingEvents").textContent = upcoming;
+    document.getElementById("completedEvents").textContent = completed;
+}
+
+updateDashboard();
+
+// REGISTRATION
 document.getElementById("registrationForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("studentName").value;
-    const selectedEvent = document.getElementById("selectedEvent").value;
+    const name = document.getElementById("studentName").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const department = document.getElementById("department").value.trim();
+    const eventIndex = document.getElementById("selectedEvent").value;
+
+    if (eventIndex === "") return;
+
+    const registration = {
+        name: name,
+        email: email,
+        department: department,
+        event: events[eventIndex].title,
+        registeredAt: new Date().toISOString()
+    };
+
+    const registrations = getRegistrations();
+    registrations.push(registration);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
 
     document.getElementById("message").textContent =
-        "Thank you, " + name + "! Your demo registration for " +
-        selectedEvent + " has been received.";
+        "Thank you, " + name + "! Your demo registration was successful.";
 
     this.reset();
+    updateDashboard();
 });
+
 </script>
 
 </body>
